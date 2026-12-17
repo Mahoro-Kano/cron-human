@@ -5,7 +5,7 @@ Thanks for your interest in contributing!
 ## Development setup
 
 ```bash
-git clone https://github.com/example/cron-human.git
+git clone https://github.com/Mahoro-Kano/cron-human.git
 cd cron-human
 python3 -m venv .venv
 source .venv/bin/activate

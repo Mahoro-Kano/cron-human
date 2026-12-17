@@ -33,9 +33,9 @@ dependencies = []
 cron-human = "cron_human.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/example/cron-human"
-Issues = "https://github.com/example/cron-human/issues"
-Changelog = "https://github.com/example/cron-human/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Mahoro-Kano/cron-human"
+Issues = "https://github.com/Mahoro-Kano/cron-human/issues"
+Changelog = "https://github.com/Mahoro-Kano/cron-human/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]
