@@ -1,0 +1,33 @@
+# Sample user crontab for cron-human examples
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+MAILTO=""
+
+# Nightly database backup
+0 2 * * * /usr/local/bin/backup-db.sh
+
+# Log rotation shares the same minute as the backup (overlap!)
+0 2 * * * /usr/sbin/logrotate /etc/logrotate.conf
+
+# Business-hours report, weekdays at 09:00
+0 9 * * 1-5 /usr/local/bin/daily-report.sh
+
+# Health check every 5 minutes (high frequency)
+*/5 * * * * /usr/local/bin/healthcheck.sh
+
+# Every 2 minutes - unusually frequent
+*/2 * * * * /usr/local/bin/poll-queue.sh
+
+# Macros
+@daily /usr/local/bin/cleanup-tmp.sh
+@reboot /usr/local/bin/warm-cache.sh
+
+# Leap day job
+0 0 29 2 * /usr/local/bin/leap-day.sh
+
+# Pay day or every Friday (DOM/DOW OR semantics)
+30 8 1,15 * 5 /usr/local/bin/payroll-reminder.sh
+
+# Syntax errors
+60 3 * * * /usr/local/bin/bad-minute.sh
+0 0 30 2 * /usr/local/bin/never-fires.sh
